@@ -29,6 +29,17 @@
             hold-trigger-on-release;
         };
 
+        // Hold = modifier, tap = "[]" pair macro. Same timing as &mt.
+        mt_bkt: mod_tap_bracket_pair {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <200>;
+            require-prior-idle-ms = <125>;
+            bindings = <&kp>, <&pair_bracket>;
+        };
+
         hsr: home_row_shift_right {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -39,6 +50,35 @@
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 30 38 39 40 41 42 43 44 52 53 54 55 56 57 58 59 60 61>;
             hold-trigger-on-release;
+        };
+    };
+
+    macros {
+        // Bracket pairs: type both brackets, then move the cursor back inside.
+        pair_paren: pair_paren {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LEFT_PARENTHESIS &kp RIGHT_PARENTHESIS &kp LEFT>;
+        };
+
+        pair_brace: pair_brace {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LEFT_BRACE &kp RIGHT_BRACE &kp LEFT>;
+        };
+
+        // One-param variant so it can be the tap side of a hold-tap
+        // (the parameter is ignored; pass 0).
+        pair_bracket: pair_bracket {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LEFT_BRACKET &kp RIGHT_BRACKET &kp LEFT>;
         };
     };
 
@@ -83,8 +123,8 @@
         mouse_symbol_layer {
             bindings = <
 &trans  &trans                  &trans            &trans                  &trans                  &trans                                         &trans                &trans        &trans         &trans     &trans         &trans
-&trans  &trans                  &kp SQT           &kp LEFT_PARENTHESIS    &kp RIGHT_PARENTHESIS   &kp LEFT_BRACE                                 &kp RIGHT_BRACE       &kp AT_SIGN   &kp GRAVE      &kp TILDE  &kp SEMICOLON  &trans
-&trans  &kp TAB                 &mt LCTRL DOLLAR  &hsl LEFT_SHIFT PERCENT  &mt LEFT_ALT AMPERSAND  &mt LEFT_WIN LEFT_BRACKET  &trans  &trans      &kp RIGHT_BRACKET     &mkp LCLK     &mkp MCLK      &mkp RCLK  &kp COLON      &trans
+&trans  &trans                  &kp SQT           &pair_paren             &kp RIGHT_PARENTHESIS   &pair_brace                                    &kp RIGHT_BRACE       &kp AT_SIGN   &kp GRAVE      &kp TILDE  &kp SEMICOLON  &trans
+&trans  &kp TAB                 &mt LCTRL DOLLAR  &hsl LEFT_SHIFT PERCENT  &mt LEFT_ALT AMPERSAND  &mt_bkt LEFT_WIN 0         &trans  &trans      &kp RIGHT_BRACKET     &mkp LCLK     &mkp MCLK      &mkp RCLK  &kp COLON      &trans
 &trans  &mt LEFT_SHIFT LS(TAB)  &kp EXCLAMATION   &kp DOUBLE_QUOTES       &kp HASH                &kp UNDERSCORE             &trans  &trans      &kp NON_US_BACKSLASH  &kp LA(LEFT)  &kp LA(RIGHT)  &trans     &kp ASTERISK   &trans
 &trans  &trans                  &trans            &trans                  &trans                  &trans                     &trans  &kp DELETE  &trans                &trans        &trans         &trans     &trans         &trans
             >;
