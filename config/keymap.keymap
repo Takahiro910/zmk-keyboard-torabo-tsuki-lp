@@ -40,6 +40,36 @@
             bindings = <&kp>, <&pair_bracket>;
         };
 
+        // Tap = () pair, hold = the single character passed as first param.
+        ps_paren: pair_or_single_paren {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            require-prior-idle-ms = <125>;
+            bindings = <&kp>, <&pair_paren>;
+        };
+
+        // Tap = {} pair, hold = the single character passed as first param.
+        ps_brace: pair_or_single_brace {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            require-prior-idle-ms = <125>;
+            bindings = <&kp>, <&pair_brace>;
+        };
+
+        // Tap = "" pair, hold = the single character passed as first param.
+        ps_dquote: pair_or_single_dquote {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            require-prior-idle-ms = <125>;
+            bindings = <&kp>, <&pair_dquote>;
+        };
+
         hsr: home_row_shift_right {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -54,31 +84,39 @@
     };
 
     macros {
-        // Bracket pairs: type both brackets, then move the cursor back inside.
+        // Bracket / quote pairs: type both characters, then move the cursor
+        // back inside. One-param variants so they can be the tap side of a
+        // hold-tap (the parameter is ignored; pass 0).
         pair_paren: pair_paren {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
             wait-ms = <10>;
             tap-ms = <10>;
             bindings = <&kp LEFT_PARENTHESIS &kp RIGHT_PARENTHESIS &kp LEFT>;
         };
 
         pair_brace: pair_brace {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
             wait-ms = <10>;
             tap-ms = <10>;
             bindings = <&kp LEFT_BRACE &kp RIGHT_BRACE &kp LEFT>;
         };
 
-        // One-param variant so it can be the tap side of a hold-tap
-        // (the parameter is ignored; pass 0).
         pair_bracket: pair_bracket {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
             wait-ms = <10>;
             tap-ms = <10>;
             bindings = <&kp LEFT_BRACKET &kp RIGHT_BRACKET &kp LEFT>;
+        };
+
+        pair_dquote: pair_dquote {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp DOUBLE_QUOTES &kp DOUBLE_QUOTES &kp LEFT>;
         };
     };
 
@@ -123,9 +161,9 @@
         mouse_symbol_layer {
             bindings = <
 &trans  &trans                  &trans            &trans                  &trans                  &trans                                         &trans                &trans        &trans         &trans     &trans         &trans
-&trans  &trans                  &kp SQT           &pair_paren             &kp RIGHT_PARENTHESIS   &pair_brace                                    &kp RIGHT_BRACE       &kp AT_SIGN   &kp GRAVE      &kp TILDE  &kp SEMICOLON  &trans
+&trans  &trans                  &kp SQT           &ps_paren LPAR 0        &kp RIGHT_PARENTHESIS   &ps_brace LBRC 0                               &kp RIGHT_BRACE       &kp AT_SIGN   &kp GRAVE      &kp TILDE  &kp SEMICOLON  &trans
 &trans  &kp TAB                 &mt LCTRL DOLLAR  &hsl LEFT_SHIFT PERCENT  &mt LEFT_ALT AMPERSAND  &mt_bkt LEFT_WIN 0         &trans  &trans      &kp RIGHT_BRACKET     &mkp LCLK     &mkp MCLK      &mkp RCLK  &kp COLON      &trans
-&trans  &mt LEFT_SHIFT LS(TAB)  &kp EXCLAMATION   &kp DOUBLE_QUOTES       &kp HASH                &kp UNDERSCORE             &trans  &trans      &kp NON_US_BACKSLASH  &kp LA(LEFT)  &kp LA(RIGHT)  &trans     &kp ASTERISK   &trans
+&trans  &mt LEFT_SHIFT LS(TAB)  &kp EXCLAMATION   &ps_dquote DQT 0        &kp HASH                &kp UNDERSCORE             &trans  &trans      &kp NON_US_BACKSLASH  &kp LA(LEFT)  &kp LA(RIGHT)  &trans     &kp ASTERISK   &trans
 &trans  &trans                  &trans            &trans                  &trans                  &trans                     &trans  &kp DELETE  &trans                &trans        &trans         &trans     &trans         &trans
             >;
         };
